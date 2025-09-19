@@ -1,0 +1,124 @@
+// Copy this text, paste to https://dbdiagram.io/d
+// Or, https://databasediagram.com/app
+// Or, view in VSCode with extension: "DBML Live Preview"
+
+Project DBML {
+  Note: '''
+Assignment: Assignment model for coursework that needs to be completed by students.
+Course: Course model storing course details offered by instructors.
+Attendance: Attendance model tracking student attendance.
+Student: Student model representing a student user in the learning management system.
+Instructor: Instructor model representing an instructor in the system.
+Curriculum: Curriculum model mapping courses to instructors.
+Feedback: Feedback model for providing feedback on submissions.
+Submission: Submission model representing student's submission of an assignment.
+Leaderboard: Leaderboard model to manage student rankings.
+Notification: Notification model to store details about notifications sent to students.
+Reminder: Reminder model to alert students about upcoming deadlines.
+Reward: Reward model to store rewards given to students.
+'''
+}
+
+Table Assignment {
+    id INTEGER [primary key]
+    title VARCHAR 
+    due_date DATETIME 
+    course_id INTEGER 
+    }
+
+Table Course {
+    id INTEGER [primary key]
+    title VARCHAR 
+    description VARCHAR 
+    credit_hours INTEGER 
+    instructor_id INTEGER 
+    }
+
+Table Attendance {
+    id INTEGER [primary key]
+    course_id INTEGER 
+    student_id INTEGER 
+    date DATETIME 
+    status VARCHAR 
+    }
+
+Table Student {
+    id INTEGER [primary key]
+    name VARCHAR 
+    email VARCHAR 
+    grade INTEGER 
+    }
+
+Table Instructor {
+    id INTEGER [primary key]
+    name VARCHAR 
+    department VARCHAR 
+    email VARCHAR 
+    phone_number VARCHAR 
+    }
+
+Table Curriculum {
+    id INTEGER [primary key]
+    name VARCHAR 
+    course_id INTEGER 
+    instructor_id INTEGER 
+    }
+
+Table Feedback {
+    id INTEGER [primary key]
+    submission_id INTEGER 
+    text VARCHAR 
+    }
+
+Table Submission {
+    id INTEGER [primary key]
+    assignment_id INTEGER 
+    student_id INTEGER 
+    submission_date DATETIME 
+    grade INTEGER 
+    }
+
+Table Leaderboard {
+    id INTEGER [primary key]
+    student_id INTEGER 
+    points INTEGER 
+    rank INTEGER 
+    }
+
+Table Notification {
+    id INTEGER [primary key]
+    message VARCHAR 
+    sent_at DATETIME 
+    recipient_id INTEGER 
+    }
+
+Table Reminder {
+    id INTEGER [primary key]
+    text VARCHAR 
+    due_date DATETIME 
+    student_id INTEGER 
+    }
+
+Table Reward {
+    id INTEGER [primary key]
+    student_id INTEGER 
+    description VARCHAR 
+    date_awarded DATETIME 
+    }
+
+
+
+// Relationships
+    Ref: Assignment.(course_id) < Course.(id)
+    Ref: Course.(instructor_id) < Instructor.(id)
+    Ref: Attendance.(course_id) < Course.(id)
+    Ref: Attendance.(student_id) < Student.(id)
+    Ref: Curriculum.(course_id) < Course.(id)
+    Ref: Curriculum.(instructor_id) < Instructor.(id)
+    Ref: Feedback.(submission_id) < Submission.(id)
+    Ref: Submission.(assignment_id) < Assignment.(id)
+    Ref: Submission.(student_id) < Student.(id)
+    Ref: Leaderboard.(student_id) < Student.(id)
+    Ref: Notification.(recipient_id) < Student.(id)
+    Ref: Reminder.(student_id) < Student.(id)
+    Ref: Reward.(student_id) < Student.(id)

@@ -1,0 +1,351 @@
+about:
+  date: September 19, 2025 19:51:42
+  recent_changes: works with modified safrs-react-admin
+  version: 0.0.0
+api_root: '{http_type}://{swagger_host}:{port}/{api}'
+authentication: '{system-default}'
+info:
+  number_relationships: 13
+  number_tables: 12
+info_toggle_checked: true
+resources:
+  Assignment:
+    attributes:
+    - label: ' id*'
+      name: id
+      search: true
+      sort: true
+    - name: course_id
+    - name: title
+    - name: due_date
+      type: DATETIME
+    description: Assignment model for coursework that needs to be completed by students.
+    info_list: Assignment model for coursework that needs to be completed by students.
+    tab_groups:
+    - direction: tomany
+      fks:
+      - assignment_id
+      name: SubmissionList
+      resource: Submission
+    - direction: toone
+      fks:
+      - course_id
+      name: course
+      resource: Course
+    type: Assignment
+    user_key: id
+  Attendance:
+    attributes:
+    - label: ' id*'
+      name: id
+      search: true
+      sort: true
+    - name: course_id
+    - name: student_id
+    - name: date
+      type: DATETIME
+    - name: status
+    description: Attendance model tracking student attendance.
+    info_list: Attendance model tracking student attendance.
+    tab_groups:
+    - direction: toone
+      fks:
+      - course_id
+      name: course
+      resource: Course
+    - direction: toone
+      fks:
+      - student_id
+      name: student
+      resource: Student
+    type: Attendance
+    user_key: id
+  Course:
+    attributes:
+    - label: ' description*'
+      name: description
+      search: true
+      sort: true
+    - name: instructor_id
+    - name: title
+    - name: credit_hours
+    - name: id
+    description: Course model storing course details offered by instructors.
+    info_list: Course model storing course details offered by instructors.
+    tab_groups:
+    - direction: tomany
+      fks:
+      - course_id
+      name: AssignmentList
+      resource: Assignment
+    - direction: tomany
+      fks:
+      - course_id
+      name: AttendanceList
+      resource: Attendance
+    - direction: tomany
+      fks:
+      - course_id
+      name: CurriculumList
+      resource: Curriculum
+    - direction: toone
+      fks:
+      - instructor_id
+      name: instructor
+      resource: Instructor
+    type: Course
+    user_key: description
+  Curriculum:
+    attributes:
+    - label: ' name*'
+      name: name
+      search: true
+      sort: true
+    - name: course_id
+    - name: instructor_id
+    - name: id
+    description: Curriculum model mapping courses to instructors.
+    info_list: Curriculum model mapping courses to instructors.
+    tab_groups:
+    - direction: toone
+      fks:
+      - course_id
+      name: course
+      resource: Course
+    - direction: toone
+      fks:
+      - instructor_id
+      name: instructor
+      resource: Instructor
+    type: Curriculum
+    user_key: name
+  Feedback:
+    attributes:
+    - label: ' id*'
+      name: id
+      search: true
+      sort: true
+    - name: submission_id
+    - name: text
+    description: Feedback model for providing feedback on submissions.
+    info_list: Feedback model for providing feedback on submissions.
+    tab_groups:
+    - direction: toone
+      fks:
+      - submission_id
+      name: submission
+      resource: Submission
+    type: Feedback
+    user_key: id
+  Instructor:
+    attributes:
+    - label: ' name*'
+      name: name
+      search: true
+      sort: true
+    - name: department
+    - name: email
+    - name: phone_number
+    - name: id
+    description: Instructor model representing an instructor in the system.
+    info_list: Instructor model representing an instructor in the system.
+    tab_groups:
+    - direction: tomany
+      fks:
+      - instructor_id
+      name: CourseList
+      resource: Course
+    - direction: tomany
+      fks:
+      - instructor_id
+      name: CurriculumList
+      resource: Curriculum
+    type: Instructor
+    user_key: name
+  Leaderboard:
+    attributes:
+    - label: ' id*'
+      name: id
+      search: true
+      sort: true
+    - name: student_id
+    - name: points
+    - name: rank
+    description: Leaderboard model to manage student rankings.
+    info_list: Leaderboard model to manage student rankings.
+    tab_groups:
+    - direction: toone
+      fks:
+      - student_id
+      name: student
+      resource: Student
+    type: Leaderboard
+    user_key: id
+  Notification:
+    attributes:
+    - label: ' id*'
+      name: id
+      search: true
+      sort: true
+    - name: recipient_id
+    - name: message
+    - name: sent_at
+      type: DATETIME
+    description: Notification model to store details about notifications sent to students.
+    info_list: Notification model to store details about notifications sent to students.
+    tab_groups:
+    - direction: toone
+      fks:
+      - recipient_id
+      name: recipient
+      resource: Student
+    type: Notification
+    user_key: id
+  Reminder:
+    attributes:
+    - label: ' id*'
+      name: id
+      search: true
+      sort: true
+    - name: student_id
+    - name: text
+    - name: due_date
+      type: DATETIME
+    description: Reminder model to alert students about upcoming deadlines.
+    info_list: Reminder model to alert students about upcoming deadlines.
+    tab_groups:
+    - direction: toone
+      fks:
+      - student_id
+      name: student
+      resource: Student
+    type: Reminder
+    user_key: id
+  Reward:
+    attributes:
+    - label: ' description*'
+      name: description
+      search: true
+      sort: true
+    - name: student_id
+    - name: id
+    - name: date_awarded
+      type: DATETIME
+    description: Reward model to store rewards given to students.
+    info_list: Reward model to store rewards given to students.
+    tab_groups:
+    - direction: toone
+      fks:
+      - student_id
+      name: student
+      resource: Student
+    type: Reward
+    user_key: description
+  Student:
+    attributes:
+    - label: ' name*'
+      name: name
+      search: true
+      sort: true
+    - name: email
+    - name: grade
+    - name: id
+    description: Student model representing a student user in the learning management
+      system.
+    info_list: Student model representing a student user in the learning management
+      system.
+    tab_groups:
+    - direction: tomany
+      fks:
+      - student_id
+      name: AttendanceList
+      resource: Attendance
+    - direction: tomany
+      fks:
+      - student_id
+      name: LeaderboardList
+      resource: Leaderboard
+    - direction: tomany
+      fks:
+      - recipient_id
+      name: NotificationList
+      resource: Notification
+    - direction: tomany
+      fks:
+      - student_id
+      name: ReminderList
+      resource: Reminder
+    - direction: tomany
+      fks:
+      - student_id
+      name: RewardList
+      resource: Reward
+    - direction: tomany
+      fks:
+      - student_id
+      name: SubmissionList
+      resource: Submission
+    type: Student
+    user_key: name
+  Submission:
+    attributes:
+    - label: ' id*'
+      name: id
+      search: true
+      sort: true
+    - name: assignment_id
+    - name: student_id
+    - name: submission_date
+      type: DATETIME
+    - name: grade
+    description: Submission model representing student's submission of an assignment.
+    info_list: Submission model representing student's submission of an assignment.
+    tab_groups:
+    - direction: tomany
+      fks:
+      - submission_id
+      name: FeedbackList
+      resource: Feedback
+    - direction: toone
+      fks:
+      - assignment_id
+      name: assignment
+      resource: Assignment
+    - direction: toone
+      fks:
+      - student_id
+      name: student
+      resource: Student
+    type: Submission
+    user_key: id
+settings:
+  HomeJS: /admin-app/home.js
+  max_list_columns: 8
+  style_guide:
+    applicationLocales:
+    - en
+    - es
+    currency_symbol: $
+    currency_symbol_position: left
+    date_format: LL
+    decimal_max: '1000000000'
+    decimal_min: '2'
+    decimal_separator: .
+    detail_mode: tab
+    edit_on_mode: dblclick
+    exclude_listpicker: false
+    include_translation: 'false'
+    keycloak_client_id: alsclient
+    keycloak_realm: kcals
+    keycloak_url: http://localhost:8080
+    locale: en
+    max_decimal_digits: '4'
+    min_decimal_digits: '2'
+    new_mode: dialog
+    pick_style: list
+    row_height: small,
+    serviceType: JSONAPI
+    startSessionPath: /auth/login
+    style: light
+    thousand_separator: ','
+    use_keycloak: 'false'

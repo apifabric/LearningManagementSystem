@@ -1,0 +1,275 @@
+{
+    "models": [
+        {
+            "classname": "Student",
+            "code": "class Student(Base):\\n    __tablename__ = 'student'\\n    id = Column(Integer, primary_key=True)\\n    name = Column(String)\\n    email = Column(String)\\n    grade = Column(Integer)",
+            "description": "Student model representing a student user in the learning management system.",
+            "name": "Student"
+        },
+        {
+            "classname": "Instructor",
+            "code": "class Instructor(Base):\\n    __tablename__ = 'instructor'\\n    id = Column(Integer, primary_key=True)\\n    name = Column(String)\\n    department = Column(String)\\n    email = Column(String)\\n    phone_number = Column(String)",
+            "description": "Instructor model representing an instructor in the system.",
+            "name": "Instructor"
+        },
+        {
+            "classname": "Course",
+            "code": "class Course(Base):\\n    __tablename__ = 'course'\\n    id = Column(Integer, primary_key=True)\\n    title = Column(String)\\n    description = Column(String)\\n    credit_hours = Column(Integer)\\n    instructor_id = Column(Integer, ForeignKey('instructor.id'))",
+            "description": "Course model storing course details offered by instructors.",
+            "name": "Course"
+        },
+        {
+            "classname": "Assignment",
+            "code": "class Assignment(Base):\\n    __tablename__ = 'assignment'\\n    id = Column(Integer, primary_key=True)\\n    title = Column(String)\\n    due_date = Column(DateTime)\\n    course_id = Column(Integer, ForeignKey('course.id'))",
+            "description": "Assignment model for coursework that needs to be completed by students.",
+            "name": "Assignment"
+        },
+        {
+            "classname": "Submission",
+            "code": "class Submission(Base):\\n    __tablename__ = 'submission'\\n    id = Column(Integer, primary_key=True)\\n    assignment_id = Column(Integer, ForeignKey('assignment.id'))\\n    student_id = Column(Integer, ForeignKey('student.id'))\\n    submission_date = Column(DateTime)\\n    grade = Column(Integer)",
+            "description": "Submission model representing student's submission of an assignment.",
+            "name": "Submission"
+        },
+        {
+            "classname": "Notification",
+            "code": "class Notification(Base):\\n    __tablename__ = 'notification'\\n    id = Column(Integer, primary_key=True)\\n    message = Column(String)\\n    sent_at = Column(DateTime)\\n    recipient_id = Column(Integer, ForeignKey('student.id'))",
+            "description": "Notification model to store details about notifications sent to students.",
+            "name": "Notification"
+        },
+        {
+            "classname": "Reward",
+            "code": "class Reward(Base):\\n    __tablename__ = 'reward'\\n    id = Column(Integer, primary_key=True)\\n    student_id = Column(Integer, ForeignKey('student.id'))\\n    description = Column(String)\\n    date_awarded = Column(DateTime)",
+            "description": "Reward model to store rewards given to students.",
+            "name": "Reward"
+        },
+        {
+            "classname": "Curriculum",
+            "code": "class Curriculum(Base):\\n    __tablename__ = 'curriculum'\\n    id = Column(Integer, primary_key=True)\\n    name = Column(String)\\n    course_id = Column(Integer, ForeignKey('course.id'))\\n    instructor_id = Column(Integer, ForeignKey('instructor.id'))",
+            "description": "Curriculum model mapping courses to instructors.",
+            "name": "Curriculum"
+        },
+        {
+            "classname": "Attendance",
+            "code": "class Attendance(Base):\\n    __tablename__ = 'attendance'\\n    id = Column(Integer, primary_key=True)\\n    course_id = Column(Integer, ForeignKey('course.id'))\\n    student_id = Column(Integer, ForeignKey('student.id'))\\n    date = Column(DateTime)\\n    status = Column(String)",
+            "description": "Attendance model tracking student attendance.",
+            "name": "Attendance"
+        },
+        {
+            "classname": "Feedback",
+            "code": "class Feedback(Base):\\n    __tablename__ = 'feedback'\\n    id = Column(Integer, primary_key=True)\\n    submission_id = Column(Integer, ForeignKey('submission.id'))\\n    text = Column(String)",
+            "description": "Feedback model for providing feedback on submissions.",
+            "name": "Feedback"
+        },
+        {
+            "classname": "Reminder",
+            "code": "class Reminder(Base):\\n    __tablename__ = 'reminder'\\n    id = Column(Integer, primary_key=True)\\n    text = Column(String)\\n    due_date = Column(DateTime)\\n    student_id = Column(Integer, ForeignKey('student.id'))",
+            "description": "Reminder model to alert students about upcoming deadlines.",
+            "name": "Reminder"
+        },
+        {
+            "classname": "Leaderboard",
+            "code": "class Leaderboard(Base):\\n    __tablename__ = 'leaderboard'\\n    id = Column(Integer, primary_key=True)\\n    student_id = Column(Integer, ForeignKey('student.id'))\\n    points = Column(Integer)\\n    rank = Column(Integer)",
+            "description": "Leaderboard model to manage student rankings.",
+            "name": "Leaderboard"
+        }
+    ],
+    "rules": [],
+    "graphics": [],
+    "test_data": "std1 = Student(name=\"Alice\", email=\"alice@example.com\", grade=10)\\nstd2 = Student(name=\"Bob\", email=\"bob@example.com\", grade=12)\\nstd3 = Student(name=\"Charlie\", email=\"charlie@example.com\", grade=11)\\nstd4 = Student(name=\"Diana\", email=\"diana@example.com\", grade=9)\\n\\nins1 = Instructor(name=\"Dr. Smith\", department=\"Science\", email=\"smith@example.com\", phone_number=\"1234567890\")\\nins2 = Instructor(name=\"Dr. Jones\", department=\"Mathematics\", email=\"jones@example.com\", phone_number=\"1234567891\")\\nins3 = Instructor(name=\"Prof. Brown\", department=\"Literature\", email=\"brown@example.com\", phone_number=\"1234567892\")\\nins4 = Instructor(name=\"Prof. Adams\", department=\"History\", email=\"adams@example.com\", phone_number=\"1234567893\")\\n\\ncsr1 = Course(title=\"Biology 101\", description=\"Introduction to Biology.\", credit_hours=3, instructor_id=1)\\ncsr2 = Course(title=\"Algebra I\", description=\"Fundamental algebraic concepts.\", credit_hours=3, instructor_id=2)\\ncsr3 = Course(title=\"Analysis of Literature\", description=\"Analyzing literary works.\", credit_hours=2, instructor_id=3)\\ncsr4 = Course(title=\"World History\", description=\"Comprehensive world history.\", credit_hours=4, instructor_id=4)\\n\\nasg1 = Assignment(title=\"Mitosis Lab Report\", due_date=date(2023, 10, 20), course_id=1)\\nasg2 = Assignment(title=\"Linear Equations\", due_date=date(2023, 11, 5), course_id=2)\\nasg3 = Assignment(title=\"Shakespeare Essay\", due_date=date(2023, 12, 10), course_id=3)\\nasg4 = Assignment(title=\"Medieval Era Presentation\", due_date=date(2023, 12, 15), course_id=4)\\n\\nsub1 = Submission(assignment_id=1, student_id=1, submission_date=date(2023, 10, 18), grade=85)\\nsub2 = Submission(assignment_id=2, student_id=2,submission_date=date(2023, 11, 6), grade=90)\\nsub3 = Submission(assignment_id=3, student_id=3, submission_date=date(2023, 12, 11), grade=87)\\nsub4 = Submission(assignment_id=4, student_id=4, submission_date=date(2023, 12, 14), grade=95)\\n\\nnfn1 = Notification(message=\"Submit your Mitosis Lab Report!\", sent_at=date(2023, 10, 19), recipient_id=1)\\nnfn2 = Notification(message=\"Your Algebra quiz is coming up.\", sent_at=date(2023, 11, 4), recipient_id=2)\\nnfn3 = Notification(message=\"Submit the Shakespeare essay.\", sent_at=date(2023, 12, 9), recipient_id=3)\\nnfn4 = Notification(message=\"Presentation deadline approaching.\", sent_at=date(2023, 12, 13), recipient_id=4)\\n\\nrw1 = Reward(student_id=1, description=\"Excellent in Biology Lab.\", date_awarded=date(2023, 10, 25))\\nrw2 = Reward(student_id=2, description=\"Perfect in Algebra.\", date_awarded=date(2023, 11, 6))\\nrw3 = Reward(student_id=3, description=\"Outstanding Literature Essay.\", date_awarded=date(2023, 12, 12))\\nrw4 = Reward(student_id=4, description=\"Top-notch History Presentation.\", date_awarded=date(2023, 12, 15))\\n\\ncrr1 = Curriculum(name=\"Introductory Biology\", course_id=1, instructor_id=1)\\ncrr2 = Curriculum(name=\"Basic Algebra\", course_id=2, instructor_id=2)\\ncrr3 = Curriculum(name=\"Advanced Literature\", course_id=3, instructor_id=3)\\ncrr4 = Curriculum(name=\"World History Fundamentals\", course_id=4, instructor_id=4)\\n\\natt1 = Attendance(course_id=1, student_id=1, date=date(2023, 10, 15), status=\"Present\")\\natt2 = Attendance(course_id=2, student_id=2, date=date(2023, 11, 1), status=\"Absent\")\\natt3 = Attendance(course_id=3, student_id=3, date=date(2023, 11, 30), status=\"Present\")\\natt4 = Attendance(course_id=4, student_id=4, date=date(2023, 12, 10), status=\"Present\")\\n\\nfdb1 = Feedback(submission_id=1, text=\"Great work on your biology lab!\")\\nfdb2 = Feedback(submission_id=2, text=\"Effort was outstanding in solving equations.\")\\nfdb3 = Feedback(submission_id=3, text=\"Your analysis was exceptional.\")\\nfdb4 = Feedback(submission_id=4, text=\"Excellent depth on the medieval presentation.\")\\n\\nrmdr1 = Reminder(text=\"Don\u2019t forget your next biology class.\", due_date=date(2023, 10, 22), student_id=1)\\nrmdr2 = Reminder(text=\"Study checklist before quiz.\", due_date=date(2023, 11, 5), student_id=2)\\nrmdr3 = Reminder(text=\"Edit and finalize your essay.\", due_date=date(2023, 12, 9), student_id=3)\\nrmdr4 = Reminder(text=\"Prepare for the presentation deadline.\", due_date=date(2023, 12, 14), student_id=4)\\n\\nlb1 = Leaderboard(student_id=1, points=200, rank=1)\\nlb2 = Leaderboard(student_id=2, points=180, rank=2)\\nlb3 = Leaderboard(student_id=3, points=150, rank=3)\\nlb4 = Leaderboard(student_id=4, points=120, rank=4)",
+    "test_data_rows": [
+        {
+            "test_data_row_variable": "std1",
+            "code": "std1 = Student(name=\"Alice\", email=\"alice@example.com\", grade=10)"
+        },
+        {
+            "test_data_row_variable": "std2",
+            "code": "std2 = Student(name=\"Bob\", email=\"bob@example.com\", grade=12)"
+        },
+        {
+            "test_data_row_variable": "std3",
+            "code": "std3 = Student(name=\"Charlie\", email=\"charlie@example.com\", grade=11)"
+        },
+        {
+            "test_data_row_variable": "std4",
+            "code": "std4 = Student(name=\"Diana\", email=\"diana@example.com\", grade=9)"
+        },
+        {
+            "test_data_row_variable": "ins1",
+            "code": "ins1 = Instructor(name=\"Dr. Smith\", department=\"Science\", email=\"smith@example.com\", phone_number=\"1234567890\")"
+        },
+        {
+            "test_data_row_variable": "ins2",
+            "code": "ins2 = Instructor(name=\"Dr. Jones\", department=\"Mathematics\", email=\"jones@example.com\", phone_number=\"1234567891\")"
+        },
+        {
+            "test_data_row_variable": "ins3",
+            "code": "ins3 = Instructor(name=\"Prof. Brown\", department=\"Literature\", email=\"brown@example.com\", phone_number=\"1234567892\")"
+        },
+        {
+            "test_data_row_variable": "ins4",
+            "code": "ins4 = Instructor(name=\"Prof. Adams\", department=\"History\", email=\"adams@example.com\", phone_number=\"1234567893\")"
+        },
+        {
+            "test_data_row_variable": "csr1",
+            "code": "csr1 = Course(title=\"Biology 101\", description=\"Introduction to Biology.\", credit_hours=3, instructor_id=1)"
+        },
+        {
+            "test_data_row_variable": "csr2",
+            "code": "csr2 = Course(title=\"Algebra I\", description=\"Fundamental algebraic concepts.\", credit_hours=3, instructor_id=2)"
+        },
+        {
+            "test_data_row_variable": "csr3",
+            "code": "csr3 = Course(title=\"Analysis of Literature\", description=\"Analyzing literary works.\", credit_hours=2, instructor_id=3)"
+        },
+        {
+            "test_data_row_variable": "csr4",
+            "code": "csr4 = Course(title=\"World History\", description=\"Comprehensive world history.\", credit_hours=4, instructor_id=4)"
+        },
+        {
+            "test_data_row_variable": "asg1",
+            "code": "asg1 = Assignment(title=\"Mitosis Lab Report\", due_date=date(2023, 10, 20), course_id=1)"
+        },
+        {
+            "test_data_row_variable": "asg2",
+            "code": "asg2 = Assignment(title=\"Linear Equations\", due_date=date(2023, 11, 5), course_id=2)"
+        },
+        {
+            "test_data_row_variable": "asg3",
+            "code": "asg3 = Assignment(title=\"Shakespeare Essay\", due_date=date(2023, 12, 10), course_id=3)"
+        },
+        {
+            "test_data_row_variable": "asg4",
+            "code": "asg4 = Assignment(title=\"Medieval Era Presentation\", due_date=date(2023, 12, 15), course_id=4)"
+        },
+        {
+            "test_data_row_variable": "sub1",
+            "code": "sub1 = Submission(assignment_id=1, student_id=1, submission_date=date(2023, 10, 18), grade=85)"
+        },
+        {
+            "test_data_row_variable": "sub2",
+            "code": "sub2 = Submission(assignment_id=2, student_id=2,submission_date=date(2023, 11, 6), grade=90)"
+        },
+        {
+            "test_data_row_variable": "sub3",
+            "code": "sub3 = Submission(assignment_id=3, student_id=3, submission_date=date(2023, 12, 11), grade=87)"
+        },
+        {
+            "test_data_row_variable": "sub4",
+            "code": "sub4 = Submission(assignment_id=4, student_id=4, submission_date=date(2023, 12, 14), grade=95)"
+        },
+        {
+            "test_data_row_variable": "nfn1",
+            "code": "nfn1 = Notification(message=\"Submit your Mitosis Lab Report!\", sent_at=date(2023, 10, 19), recipient_id=1)"
+        },
+        {
+            "test_data_row_variable": "nfn2",
+            "code": "nfn2 = Notification(message=\"Your Algebra quiz is coming up.\", sent_at=date(2023, 11, 4), recipient_id=2)"
+        },
+        {
+            "test_data_row_variable": "nfn3",
+            "code": "nfn3 = Notification(message=\"Submit the Shakespeare essay.\", sent_at=date(2023, 12, 9), recipient_id=3)"
+        },
+        {
+            "test_data_row_variable": "nfn4",
+            "code": "nfn4 = Notification(message=\"Presentation deadline approaching.\", sent_at=date(2023, 12, 13), recipient_id=4)"
+        },
+        {
+            "test_data_row_variable": "rw1",
+            "code": "rw1 = Reward(student_id=1, description=\"Excellent in Biology Lab.\", date_awarded=date(2023, 10, 25))"
+        },
+        {
+            "test_data_row_variable": "rw2",
+            "code": "rw2 = Reward(student_id=2, description=\"Perfect in Algebra.\", date_awarded=date(2023, 11, 6))"
+        },
+        {
+            "test_data_row_variable": "rw3",
+            "code": "rw3 = Reward(student_id=3, description=\"Outstanding Literature Essay.\", date_awarded=date(2023, 12, 12))"
+        },
+        {
+            "test_data_row_variable": "rw4",
+            "code": "rw4 = Reward(student_id=4, description=\"Top-notch History Presentation.\", date_awarded=date(2023, 12, 15))"
+        },
+        {
+            "test_data_row_variable": "crr1",
+            "code": "crr1 = Curriculum(name=\"Introductory Biology\", course_id=1, instructor_id=1)"
+        },
+        {
+            "test_data_row_variable": "crr2",
+            "code": "crr2 = Curriculum(name=\"Basic Algebra\", course_id=2, instructor_id=2)"
+        },
+        {
+            "test_data_row_variable": "crr3",
+            "code": "crr3 = Curriculum(name=\"Advanced Literature\", course_id=3, instructor_id=3)"
+        },
+        {
+            "test_data_row_variable": "crr4",
+            "code": "crr4 = Curriculum(name=\"World History Fundamentals\", course_id=4, instructor_id=4)"
+        },
+        {
+            "test_data_row_variable": "att1",
+            "code": "att1 = Attendance(course_id=1, student_id=1, date=date(2023, 10, 15), status=\"Present\")"
+        },
+        {
+            "test_data_row_variable": "att2",
+            "code": "att2 = Attendance(course_id=2, student_id=2, date=date(2023, 11, 1), status=\"Absent\")"
+        },
+        {
+            "test_data_row_variable": "att3",
+            "code": "att3 = Attendance(course_id=3, student_id=3, date=date(2023, 11, 30), status=\"Present\")"
+        },
+        {
+            "test_data_row_variable": "att4",
+            "code": "att4 = Attendance(course_id=4, student_id=4, date=date(2023, 12, 10), status=\"Present\")"
+        },
+        {
+            "test_data_row_variable": "fdb1",
+            "code": "fdb1 = Feedback(submission_id=1, text=\"Great work on your biology lab!\")"
+        },
+        {
+            "test_data_row_variable": "fdb2",
+            "code": "fdb2 = Feedback(submission_id=2, text=\"Effort was outstanding in solving equations.\")"
+        },
+        {
+            "test_data_row_variable": "fdb3",
+            "code": "fdb3 = Feedback(submission_id=3, text=\"Your analysis was exceptional.\")"
+        },
+        {
+            "test_data_row_variable": "fdb4",
+            "code": "fdb4 = Feedback(submission_id=4, text=\"Excellent depth on the medieval presentation.\")"
+        },
+        {
+            "test_data_row_variable": "rmdr1",
+            "code": "rmdr1 = Reminder(text=\"Don\u2019t forget your next biology class.\", due_date=date(2023, 10, 22), student_id=1)"
+        },
+        {
+            "test_data_row_variable": "rmdr2",
+            "code": "rmdr2 = Reminder(text=\"Study checklist before quiz.\", due_date=date(2023, 11, 5), student_id=2)"
+        },
+        {
+            "test_data_row_variable": "rmdr3",
+            "code": "rmdr3 = Reminder(text=\"Edit and finalize your essay.\", due_date=date(2023, 12, 9), student_id=3)"
+        },
+        {
+            "test_data_row_variable": "rmdr4",
+            "code": "rmdr4 = Reminder(text=\"Prepare for the presentation deadline.\", due_date=date(2023, 12, 14), student_id=4)"
+        },
+        {
+            "test_data_row_variable": "lb1",
+            "code": "lb1 = Leaderboard(student_id=1, points=200, rank=1)"
+        },
+        {
+            "test_data_row_variable": "lb2",
+            "code": "lb2 = Leaderboard(student_id=2, points=180, rank=2)"
+        },
+        {
+            "test_data_row_variable": "lb3",
+            "code": "lb3 = Leaderboard(student_id=3, points=150, rank=3)"
+        },
+        {
+            "test_data_row_variable": "lb4",
+            "code": "lb4 = Leaderboard(student_id=4, points=120, rank=4)"
+        }
+    ],
+    "test_data_sqlite": "",
+    "name": "LearningManagementSystem"
+}

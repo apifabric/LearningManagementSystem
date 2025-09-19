@@ -1,0 +1,3 @@
+ Build a Learning Management System that gamifies student engagement and helps to manage instructor compliance with curriculum. it needs to be able to send email and text reminders for late submissions of homework and to alert instructors when assignments are ready to be graded
+.
+Create at least 12 tables (models)

@@ -1,0 +1,278 @@
+{
+    "tool_type": "json-api",
+    "schema_version": "1.0",
+    "base_url": "http://localhost:5656/api",
+    "description": "API Logic Project: LearningManagementSystem",
+    "resources": [
+        {
+            "name": "Assignment",
+            "path": "/Assignment",
+            "methods": [
+                "GET",
+                "PATCH",
+                "POST",
+                "DELETE"
+            ],
+            "fields": [
+                "id",
+                "title",
+                "due_date",
+                "course_id"
+            ],
+            "filterable": [
+                "id",
+                "title",
+                "due_date",
+                "course_id"
+            ]
+        },
+        {
+            "name": "Course",
+            "path": "/Course",
+            "methods": [
+                "GET",
+                "PATCH",
+                "POST",
+                "DELETE"
+            ],
+            "fields": [
+                "id",
+                "title",
+                "description",
+                "credit_hours",
+                "instructor_id"
+            ],
+            "filterable": [
+                "id",
+                "title",
+                "description",
+                "credit_hours",
+                "instructor_id"
+            ]
+        },
+        {
+            "name": "Attendance",
+            "path": "/Attendance",
+            "methods": [
+                "GET",
+                "PATCH",
+                "POST",
+                "DELETE"
+            ],
+            "fields": [
+                "id",
+                "course_id",
+                "student_id",
+                "date",
+                "status"
+            ],
+            "filterable": [
+                "id",
+                "course_id",
+                "student_id",
+                "date",
+                "status"
+            ]
+        },
+        {
+            "name": "Student",
+            "path": "/Student",
+            "methods": [
+                "GET",
+                "PATCH",
+                "POST",
+                "DELETE"
+            ],
+            "fields": [
+                "id",
+                "name",
+                "email",
+                "grade"
+            ],
+            "filterable": [
+                "id",
+                "name",
+                "email",
+                "grade"
+            ]
+        },
+        {
+            "name": "Instructor",
+            "path": "/Instructor",
+            "methods": [
+                "GET",
+                "PATCH",
+                "POST",
+                "DELETE"
+            ],
+            "fields": [
+                "id",
+                "name",
+                "department",
+                "email",
+                "phone_number"
+            ],
+            "filterable": [
+                "id",
+                "name",
+                "department",
+                "email",
+                "phone_number"
+            ]
+        },
+        {
+            "name": "Curriculum",
+            "path": "/Curriculum",
+            "methods": [
+                "GET",
+                "PATCH",
+                "POST",
+                "DELETE"
+            ],
+            "fields": [
+                "id",
+                "name",
+                "course_id",
+                "instructor_id"
+            ],
+            "filterable": [
+                "id",
+                "name",
+                "course_id",
+                "instructor_id"
+            ]
+        },
+        {
+            "name": "Feedback",
+            "path": "/Feedback",
+            "methods": [
+                "GET",
+                "PATCH",
+                "POST",
+                "DELETE"
+            ],
+            "fields": [
+                "id",
+                "submission_id",
+                "text"
+            ],
+            "filterable": [
+                "id",
+                "submission_id",
+                "text"
+            ]
+        },
+        {
+            "name": "Submission",
+            "path": "/Submission",
+            "methods": [
+                "GET",
+                "PATCH",
+                "POST",
+                "DELETE"
+            ],
+            "fields": [
+                "id",
+                "assignment_id",
+                "student_id",
+                "submission_date",
+                "grade"
+            ],
+            "filterable": [
+                "id",
+                "assignment_id",
+                "student_id",
+                "submission_date",
+                "grade"
+            ]
+        },
+        {
+            "name": "Leaderboard",
+            "path": "/Leaderboard",
+            "methods": [
+                "GET",
+                "PATCH",
+                "POST",
+                "DELETE"
+            ],
+            "fields": [
+                "id",
+                "student_id",
+                "points",
+                "rank"
+            ],
+            "filterable": [
+                "id",
+                "student_id",
+                "points",
+                "rank"
+            ]
+        },
+        {
+            "name": "Notification",
+            "path": "/Notification",
+            "methods": [
+                "GET",
+                "PATCH",
+                "POST",
+                "DELETE"
+            ],
+            "fields": [
+                "id",
+                "message",
+                "sent_at",
+                "recipient_id"
+            ],
+            "filterable": [
+                "id",
+                "message",
+                "sent_at",
+                "recipient_id"
+            ]
+        },
+        {
+            "name": "Reminder",
+            "path": "/Reminder",
+            "methods": [
+                "GET",
+                "PATCH",
+                "POST",
+                "DELETE"
+            ],
+            "fields": [
+                "id",
+                "text",
+                "due_date",
+                "student_id"
+            ],
+            "filterable": [
+                "id",
+                "text",
+                "due_date",
+                "student_id"
+            ]
+        },
+        {
+            "name": "Reward",
+            "path": "/Reward",
+            "methods": [
+                "GET",
+                "PATCH",
+                "POST",
+                "DELETE"
+            ],
+            "fields": [
+                "id",
+                "student_id",
+                "description",
+                "date_awarded"
+            ],
+            "filterable": [
+                "id",
+                "student_id",
+                "description",
+                "date_awarded"
+            ]
+        }
+    ]
+}
